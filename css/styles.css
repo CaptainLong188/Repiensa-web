@@ -11,7 +11,7 @@
     --font-heading: 'Playfair Display', serif;
     --font-text: 'Josefin Sans', sans-serif;
     --font-buttons: 'Outfit', sans-serif;
-    --font-footer: 'League Spartan', sans-serif;
+    --font-footer: 'Josefin Sans', sans-serif;
     --font-partner: 'Merriweather', sans-serif;
     --font-form: 'Merriweather', sans-serif;
 
@@ -1674,7 +1674,7 @@
     margin: 0 0 clamp(1rem, 1.5vw, 1.25rem);
     font-size: clamp(0.8rem, 0.5vw + 0.55rem, 0.9rem);
     line-height: 1.8;
-    text-align: left;
+    text-align: justify;
 }
 
 .newsletter-topic {
