@@ -1199,6 +1199,122 @@
 }
 /*  #endregion */
 
+/* #region testimonios section */
+.testimonios {
+    padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 5vw, 3rem) clamp(2rem, 5vw, 3.5rem);
+}
+
+.testimonios .testimonios-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.testimonios .testimonios-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-2);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    letter-spacing: 0.02em;
+    margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.testimonios .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    align-items: start;
+}
+
+.testimonios .testimonio-card {
+    position: relative;
+    margin: 0;
+    padding: clamp(2.75rem, 4vw, 3.25rem) clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.5rem, 2.5vw, 2rem);
+    border-radius: 12px;
+    box-shadow: 0 10px 26px rgba(60, 20, 40, 0.18);
+    transition: transform 0.3s ease;
+}
+
+.testimonios .testimonio-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+}
+
+.testimonios .testimonio-card-lila {
+    background-color: #e3d6e8;
+    transform: rotate(-1.5deg);
+}
+
+.testimonios .testimonio-card-crema {
+    background-color: #fffaf3;
+    border: 2px solid #c0a4ca;
+    margin-top: 2.5rem;
+    transform: rotate(1deg);
+}
+
+.testimonios .testimonio-card-terracota {
+    background-color: #ecd3c9;
+    transform: rotate(-1deg);
+}
+
+.testimonios .testimonio-mark {
+    position: absolute;
+    top: 0.5rem;
+    left: 1.1rem;
+    font-family: var(--font-serif);
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--color-2);
+}
+
+.testimonios .testimonio-card-crema .testimonio-mark,
+.testimonios .testimonio-card-terracota .testimonio-mark {
+    color: #aa6754;
+}
+
+.testimonios .testimonio-text {
+    font-family: var(--font-text);
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    line-height: 1.6;
+    margin: 0 0 1.25rem;
+}
+
+.testimonios .testimonio-text p {
+    margin: 0;
+}
+
+.testimonios .testimonio-author {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    color: var(--color-2);
+    text-transform: uppercase;
+}
+
+.testimonios .testimonio-author::before {
+    content: "— ";
+}
+
+@media (max-width: 991px) {
+    .testimonios .testimonios-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .testimonios .testimonio-card-crema {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonios .testimonio-card {
+        transition: none;
+    }
+}
+/* #endregion */
+
 /* #region talleres-showcase section */
 .talleres-showcase {
     padding: clamp(2rem, 5vw, 3.5rem) 0;
