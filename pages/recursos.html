@@ -4,10 +4,9 @@
         <div class="recursos-header">
             <h1 class="recursos-title">Artículos y materiales para aprender más sobre salud mental.</h1>
             <div class="recursos-filters" role="group" aria-label="Filtrar recursos por categoría">
-                <button type="button" class="recursos-filter" data-filter="todo" aria-pressed="true">Todo</button>
+                <button type="button" class="recursos-filter" data-filter="newsletter" aria-pressed="true">Ediciones pasadas newsletter</button>
                 <button type="button" class="recursos-filter" data-filter="materiales" aria-pressed="false">Materiales psicoeducativos</button>
                 <button type="button" class="recursos-filter" data-filter="articulos" aria-pressed="false">Artículos</button>
-                <button type="button" class="recursos-filter" data-filter="newsletter" aria-pressed="false">Ediciones pasadas newsletter</button>
             </div>
         </div>
 
@@ -23,6 +22,15 @@
         <div class="newsletter-more" hidden>
             <button type="button" class="newsletter-more-btn">Cargar más</button>
         </div>
-
+    </div>
+    
+    <div class="recursos-modal" hidden>
+        <div class="recursos-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="recursos-modal-title">
+            <div class="recursos-modal-header">
+                <h2 class="recursos-modal-title" id="recursos-modal-title"></h2>
+                <button type="button" class="recursos-modal-close" aria-label="Cerrar">&times;</button>
+            </div>
+            <iframe class="recursos-modal-frame" title="" allowfullscreen></iframe>
+        </div>
     </div>
 </section>

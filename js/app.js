@@ -60,9 +60,16 @@ DOM.mainMenu.appendChild(fragmentMain)
 
 let currentRoute = null 
 let coverflowResizeHandler = null
+const DEFAULT_RECURSOS_FILTER = "newsletter"
 const RECURSOS_DATA_URL = "assets/data/recursos.json"
 const NEWSLETTER_ICON_URL = "assets/icons/newsletter.svg"
 const ARTICLE_ICON_URL = "assets/icons/article.svg"
+const MATERIAL_ICON_URL = "assets/icons/material.svg"
+const RECURSO_TYPES = {
+    newsletter: {icon: NEWSLETTER_ICON_URL, button: "Leer más"},
+    articulos: {icon: ARTICLE_ICON_URL, label: "Artículo", button: "Leer artículo"},
+    materiales: {icon: MATERIAL_ICON_URL, label: "Material psicoeducativo", button: "Ver material"}
+}
 const CONTACTO_ENDPOINT = "https://formspree.io/f/xvkgrynb"
 
 const loadPage = async (route, scrollTargetId = null, filter = null) => {
@@ -338,14 +345,15 @@ const createRecursoBody = (item, isNewsletter) => {
 const createRecursoCard = (item) => {
     const category = item.categoria || "newsletter"
     const isNewsletter = category === "newsletter"
-    const label = isNewsletter ? `Newsletter N°${item.numero}` : "Artículo"
-    const buttonText = isNewsletter ? "Leer más" : "Leer artículo"
+    const type = RECURSO_TYPES[category] || RECURSO_TYPES.articulos
+    const label = isNewsletter ? `Newsletter N°${item.numero}` : type.label
+    const buttonText = type.button
 
     const card = createRecursoElement("article", "newsletter-card")
     card.dataset.category = category
 
     const icon = createRecursoElement("img", "newsletter-icon")
-    icon.src = isNewsletter ? NEWSLETTER_ICON_URL : ARTICLE_ICON_URL
+    icon.src = type.icon
     icon.alt = ""
 
     const meta = createRecursoElement("div", "newsletter-meta")
@@ -400,6 +408,7 @@ const initRecursos = async (initialFilter = null) => {
 
         // Las cards ya están en el DOM, ahora se activan los filtros y "Cargar más"
         initRecursosFilters(initialFilter)
+        initRecursosModal()
     } 
     catch (err) 
     {
@@ -418,14 +427,14 @@ const initRecursosFilters = (initialFilter = null) => {
 
     const step = 12 // Cada paso revela 12 cards (4 filas de 3)
     let visible = step // Cuántas cards se muestran del filtro actual
-    let activeFilter = "todo"
+    let activeFilter = DEFAULT_RECURSOS_FILTER
 
     const update = () => {
         const cards = Array.from(grid.querySelectorAll(".newsletter-card"))
 
-        // Cards que pertenecen al filtro activo ("todo" las incluye todas)
+        // Cards que pertenecen al filtro activo
         const matching = cards.filter((card) => {
-            return activeFilter === "todo" || card.dataset.category === activeFilter
+            return card.dataset.category === activeFilter
         })
 
         // Ocultar las que no coinciden y las que sobrepasan el contador
@@ -446,7 +455,7 @@ const initRecursosFilters = (initialFilter = null) => {
             activeFilter = filter.dataset.filter
             visible = step // Al cambiar de filtro se vuelve a empezar en 12
 
-            // Solo informa a lectores de pantalla cuál filtro está seleccionado
+            // Actualiza el estado activo (lectores de pantalla y color del botón vía CSS)
             filters.forEach((other) => {
                 other.setAttribute("aria-pressed", String(other === filter))
             })
@@ -460,10 +469,12 @@ const initRecursosFilters = (initialFilter = null) => {
         update()
     })
 
-    // Si se llegó desde el footer, se activa ese filtro; si no, se muestra todo
-    const initialButton = initialFilter
-        ? DOM.mainContent.querySelector(`.recursos-filter[data-filter="${initialFilter}"]`)
-        : null
+    // Si se llegó desde el footer se activa ese filtro; si no existe, se muestra newsletter
+    const getFilterButton = (name) => {
+        return DOM.mainContent.querySelector(`.recursos-filter[data-filter="${name}"]`)
+    }
+
+    const initialButton = getFilterButton(initialFilter) || getFilterButton(DEFAULT_RECURSOS_FILTER)
 
     if (initialButton)
     {
@@ -479,6 +490,54 @@ const applyRecursosFilter = (filter) => {
     const button = DOM.mainContent.querySelector(`.recursos-filter[data-filter="${filter}"]`)
     if (!button) return
     button.click()
+}
+
+const initRecursosModal = () => {
+    const grid = DOM.mainContent.querySelector(".newsletter-grid")
+    const modal = DOM.mainContent.querySelector(".recursos-modal")
+    const frame = DOM.mainContent.querySelector(".recursos-modal-frame")
+    const title = DOM.mainContent.querySelector(".recursos-modal-title")
+    const closeBtn = DOM.mainContent.querySelector(".recursos-modal-close")
+    if (!grid || !modal || !frame || !title || !closeBtn) return
+
+    let lastTrigger = null // Para devolver el foco al botón que abrió el modal
+
+    const openModal = (button, card) => {
+        lastTrigger = button
+        title.textContent = card.querySelector(".newsletter-card-title").textContent
+        frame.title = title.textContent
+        frame.src = button.href
+        modal.hidden = false
+        document.body.style.overflow = "hidden"
+        closeBtn.focus()
+    }
+
+    const closeModal = () => {
+        modal.hidden = true
+        frame.src = "about:blank" // Detiene el flipbook al cerrar
+        document.body.style.overflow = ""
+        if (lastTrigger) lastTrigger.focus()
+    }
+
+    grid.addEventListener("click", (e) => {
+        const button = e.target.closest(".newsletter-btn")
+        const card = button ? button.closest(".newsletter-card") : null
+        if (!card || card.dataset.category !== "materiales") return
+
+        e.preventDefault()
+        openModal(button, card)
+    })
+
+    closeBtn.addEventListener("click", closeModal)
+
+    // Click en el fondo oscuro, fuera del cuadro blanco
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal()
+    })
+
+    modal.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal()
+    })
 }
 
 const initAliadosAnimation = () => {
