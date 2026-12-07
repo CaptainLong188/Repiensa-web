@@ -129,41 +129,6 @@ const closeNavbar = () => {
     bootstrap.Collapse.getOrCreateInstance(navbarCollapse, {toggle: false}).hide()
 }
 
-// const initImpactoCount = () => {
-//   const strip = DOM.mainContent.querySelector(".impacto-strip")
-//   const values = DOM.mainContent.querySelectorAll(".impacto-value")
-//   if (!strip || !values.length) return
-//   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-
-//   const duration = 1000
-
-//   const animate = (el) => {
-//     const target = Number(el.dataset.count)
-//     const start = performance.now()
-//     const step = (now) => {
-//       const progress = Math.min((now - start) / duration, 1)
-//       const eased = 1 - Math.pow(1 - progress, 3)
-//       el.textContent = Math.round(target * eased)
-//       if (progress < 1) requestAnimationFrame(step)
-//     }
-//     requestAnimationFrame(step)
-//   }
-
-//   values.forEach((el) => {
-//     el.textContent = "0"
-//   })
-
-//   const observer = new IntersectionObserver((entries, obs) => {
-//     entries.forEach((entry) => {
-//       if (!entry.isIntersecting) return
-//       values.forEach(animate)
-//       obs.unobserve(entry.target)
-//     })
-//   }, { threshold: 0.4 })
-
-//   observer.observe(strip)
-// }
-
 const initImpactoCount = () => {
     const strip = DOM.mainContent.querySelector(".impacto-strip")
     const values = DOM.mainContent.querySelectorAll(".impacto-value")
@@ -631,6 +596,14 @@ DOM.mainContent.addEventListener("click", (event) => {
         event.preventDefault()
         loadPage("pages/unete.html")
         return 
+    }
+
+    // Verificar si se hace click al boton de alianzas
+    if (event.target.closest("#alianza-btn"))
+    {
+        event.preventDefault()
+        loadPage("pages/unete.html")
+        return
     }
 })
 

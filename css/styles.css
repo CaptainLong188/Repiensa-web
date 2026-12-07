@@ -1564,6 +1564,157 @@
 }
 /* #endregion */
 
+/* #region Alianza CTA */
+.alianza-cta {
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.alianza-cta-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+    border-radius: 2rem;
+    background-color: var(--color-2);
+    text-align: center;
+}
+
+.alianza-cta-ring {
+    position: absolute;
+    border: 2px solid #c0a4ca;
+    border-radius: 50%;
+    opacity: 0.35;
+    pointer-events: none;
+    transition: transform 0.8s ease;
+}
+
+.alianza-cta-ring-1 {
+    width: 260px;
+    height: 260px;
+    top: -90px;
+    left: -80px;
+}
+
+.alianza-cta-ring-2 {
+    width: 180px;
+    height: 180px;
+    bottom: -60px;
+    right: -40px;
+}
+
+.alianza-cta-card:hover .alianza-cta-ring-1 {
+    transform: scale(1.12);
+}
+
+.alianza-cta-card:hover .alianza-cta-ring-2 {
+    transform: scale(1.18);
+}
+
+.alianza-cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+.alianza-cta-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-1);
+}
+
+.alianza-cta-text {
+    margin: 0 0 2rem;
+    font-family: var(--font-text);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: var(--color-1);
+}
+
+.alianza-cta-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2rem;
+    border: 2px solid var(--color-1);
+    border-radius: 50px;
+    overflow: hidden;
+    isolation: isolate;
+    font-family: var(--font-heading);
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-1);
+    transition: color 0.35s ease;
+}
+
+.alianza-cta-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-1);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+}
+
+.alianza-cta-btn:hover,
+.alianza-cta-btn:focus-visible {
+    color: var(--color-2);
+}
+
+.alianza-cta-btn:hover::before,
+.alianza-cta-btn:focus-visible::before {
+    transform: translateX(0);
+}
+
+.alianza-cta-btn-label {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+}
+
+.alianza-cta-btn-arrow {
+    width: 1.2rem;
+    height: 1.2rem;
+    transition: transform 0.35s ease;
+}
+
+.alianza-cta-btn:hover .alianza-cta-btn-arrow,
+.alianza-cta-btn:focus-visible .alianza-cta-btn-arrow {
+    transform: translateX(6px);
+}
+
+@media (max-width: 991px) {
+  .alianza-cta-card {
+        border-radius: 1.5rem;
+  }
+
+  .alianza-cta-ring-1 {
+        width: 180px;
+        height: 180px;
+  }
+
+  .alianza-cta-ring-2 {
+        width: 120px;
+        height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alianza-cta-ring,
+    .alianza-cta-btn,
+    .alianza-cta-btn::before,
+    .alianza-cta-btn-arrow {
+        transition: none;
+  }
+}
+/* #endregion Alianza CTA */
+
 /* #region instagram-psico section */
 .instagram-psico {
     padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3rem);
